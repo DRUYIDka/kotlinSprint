@@ -1,28 +1,17 @@
 import kotlin.random.Random
 
-open class Dice(val name: String) {
-    open fun numberCameUp() {
-        println("На $name выпало ...")
-    }
+abstract class Dice(val name: String, val endNumber: Int) {
+   fun numberCameUp() = println("На $name выпало ${Random.nextInt(1, endNumber)}")
 }
 
-class Tetrahedron(name: String) : Dice(name) {
-    override fun numberCameUp() = println("На $name выпало ${Random.nextInt(1, 5)}")
-}
-
-class Cube(name: String) : Dice(name) {
-    override fun numberCameUp() = println("На $name выпало ${Random.nextInt(1, 7)}")
-}
-
-class Octahedron(name: String) : Dice(name) {
-    override fun numberCameUp() = println("На $name выпало ${Random.nextInt(1, 9)}")
-}
-
+class Tetrahedron(name: String, endNumber: Int) : Dice(name, endNumber)
+class Cube(name: String, endNumber: Int) : Dice(name, endNumber)
+class Octahedron(name: String, endNumber: Int) : Dice(name, endNumber)
 fun main() {
     val polygons: List<Dice> = listOf(
-        Tetrahedron("четырёхугольник"),
-        Cube("шестиугольник"),
-        Octahedron("восьмиугольник")
+        Tetrahedron("четырёхугольник", 5),
+        Cube("шестиугольник", 7),
+        Octahedron("восьмиугольник", 9)
     )
     polygons.forEach { it.numberCameUp()}
 }

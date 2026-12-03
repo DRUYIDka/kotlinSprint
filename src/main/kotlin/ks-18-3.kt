@@ -1,13 +1,22 @@
-abstract class Pet(val name: String){abstract fun food(): String}
-class Fox(name: String):Pet(name){
-    override fun food() = "ест ягоды"}
-class Dog(name: String):Pet(name){
-    override fun food() = "ест кости"}
-class Cat(name: String):Pet(name){
-    override fun food() = "ест рыбу"}
+abstract class Pet(val name: String) {
+    abstract fun food(): String
+    fun sleep() = "спит"
+}
+
+class Fox(name: String) : Pet(name) {
+    override fun food() = "ест ягоды"
+}
+
+class Dog(name: String) : Pet(name) {
+    override fun food() = "ест кости"
+}
+
+class Cat(name: String) : Pet(name) {
+    override fun food() = "ест рыбу"
+}
 
 
-fun main(){
+fun main() {
     val petList: List<Pet> = listOf(
         Fox("лисёнок"),
         Dog("щенок"),
@@ -15,7 +24,7 @@ fun main(){
 
     )
 
-    for(p in petList){
+    for (p in petList) {
         println("${p.name} -> ${p.food()}")
     }
 }

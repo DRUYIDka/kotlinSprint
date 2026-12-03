@@ -26,5 +26,6 @@ fun main() {
 
     for (p in petList) {
         println("${p.name} -> ${p.food()}")
+        "${p.name} -> ${p.sleep()}"
     }
 }

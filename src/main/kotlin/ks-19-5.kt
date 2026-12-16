@@ -18,7 +18,10 @@ fun main(){
             else{
                 cardIndex.add(User(nameUser.trim(), Gender.MEN))
             }
-        }else println("Пол введён не верно! Введите пол согласно инструкции")
+        }else{
+            println("Пол введён не верно! Введите пол согласно инструкции")
+            continue
+        }
         id++
     }
     cardIndex.forEach { println("${it.name}, ${it.gender.nameGenderRus}")}

@@ -1,4 +1,4 @@
-class User(name: String, var nowHP: Int, val maxHP: Int)
+class User(val name: String, var nowHP: Int, val maxHP: Int)
 fun main(){
     val heal: (User) -> Unit = {it.nowHP = it.maxHP}
 

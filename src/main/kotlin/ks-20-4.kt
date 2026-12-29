@@ -1,10 +1,5 @@
 fun main(){
-    val list = listOf("а", "б", "в", "г", "д", "е")
-    val endList = mutableListOf<String>()
-    for (i in list){
-        if(list.indexOf(i) % 2 == 0){
-            endList.add(i)
-        }
-    }
-    println(endList.map {"Нажат элемент $it" })
+    val list = listOf("а1", "б2", "в3", "г4", "д5", "е6")
+    val mapPrint = list.map {name -> { println("Нажат элемент $name")}}
+    mapPrint.forEachIndexed { index, action ->  if(index % 2 != 0 ){action()} }
 }
